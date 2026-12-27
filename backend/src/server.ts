@@ -1,37 +1,39 @@
-import { createApp } from "./app";
-import { env, connectDatabase, disconnectDatabase } from "./config";
-import { logger } from "./shared/lib/logger";
+import { createApp } from "./app.js";
+import {
+  env,
+  connectDatabase,
+  disconnectDatabase,
+  connectRedis,
+  disconnectRedis,
+} from "./config/index.js";
 
-/**
- * Server entrypoint.
- *
- * RESPONSIBILITIES:
- * - Boot infrastructure (DB, Redis, queues) before accepting traffic.
- * - Start HTTP server.
- * - Handle graceful shutdown so in-flight requests finish and connections close.
- */
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
+  // Connect infrastructure before accepting requests.
   await connectDatabase();
-  // await connectRedis();
-  // await startWorkers();
+  await connectRedis();
 
   const app = createApp();
-  const server = app.listen(env.PORT, () => {
-    logger.info(`Server listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+  const server = app.listen(env.port, () => {
+    console.log(`[server] listening on http://localhost:${env.port} (${env.nodeEnv})`);
   });
 
   const shutdown = async (signal: string) => {
-    logger.info(`${signal} received, shutting down gracefully...`);
+    console.log(`[server] ${signal} received, shutting down...`);
+
     server.close(async () => {
-      await disconnectDatabase();
-      // await disconnectRedis();
-      logger.info("Shutdown complete");
-      process.exit(0);
+      try {
+        await disconnectRedis();
+        await disconnectDatabase();
+        console.log("[server] shutdown complete");
+        process.exit(0);
+      } catch (err) {
+        console.error("[server] error during shutdown", err);
+        process.exit(1);
+      }
     });
 
-    // Force exit if graceful shutdown hangs.
     setTimeout(() => {
-      logger.error("Forced shutdown after timeout");
+      console.error("[server] forced shutdown after timeout");
       process.exit(1);
     }, 10_000).unref();
   };
@@ -40,15 +42,15 @@ async function bootstrap() {
   process.on("SIGTERM", () => void shutdown("SIGTERM"));
 
   process.on("unhandledRejection", (reason) => {
-    logger.error("Unhandled rejection", reason);
+    console.error("[process] unhandled rejection:", reason);
   });
   process.on("uncaughtException", (err) => {
-    logger.error("Uncaught exception", err);
+    console.error("[process] uncaught exception:", err);
     process.exit(1);
   });
 }
 
 bootstrap().catch((err) => {
-  logger.error("Failed to start server", err);
+  console.error("[server] failed to start:", err);
   process.exit(1);
 });

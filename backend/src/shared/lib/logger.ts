@@ -1,4 +1,4 @@
-import { env } from "../../config/env";
+import { env } from "../../config/env.js";
 
 /**
  * Tiny logger wrapper.
@@ -13,7 +13,7 @@ function log(level: LogLevel, message: string, meta?: unknown) {
   const timestamp = new Date().toISOString();
   const payload = { timestamp, level, message, ...(meta ? { meta } : {}) };
 
-  if (env.NODE_ENV === "production") {
+  if (env.nodeEnv === "production") {
     // Structured JSON logs are easy to ship to Datadog/ELK/CloudWatch.
     console[level](JSON.stringify(payload));
     return;

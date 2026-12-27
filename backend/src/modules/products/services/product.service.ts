@@ -1,6 +1,6 @@
-import { ConflictError, NotFoundError } from "../../shared/errors";
-import { productRepository, ProductRepository } from "../repositories/product.repository";
-import type { CreateProductInput, ProductListQuery, UpdateProductInput } from "../types/product.types";
+import { ConflictError, NotFoundError } from "../../../shared/errors/index.js";
+import { productRepository, ProductRepository } from "../repositories/product.repository.js";
+import type { CreateProductInput, ProductListQuery, UpdateProductInput } from "../types/product.types.js";
 
 /**
  * Service = business logic layer.

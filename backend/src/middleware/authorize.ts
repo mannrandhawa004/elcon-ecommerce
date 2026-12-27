@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { ForbiddenError, UnauthorizedError } from "../shared/errors";
+import { ForbiddenError, UnauthorizedError } from "../shared/errors/index.js";
 
 /**
  * Role/permission guard. Use AFTER authenticate().

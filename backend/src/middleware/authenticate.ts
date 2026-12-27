@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { UnauthorizedError } from "../shared/errors";
+import { UnauthorizedError } from "../shared/errors/index.js";
 
 /**
  * Authentication middleware (JWT example).

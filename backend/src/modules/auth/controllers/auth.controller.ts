@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { asyncHandler } from "../../middleware/asyncHandler";
-import { sendSuccess } from "../../shared/responses";
-import { authService } from "../services/auth.service";
+import { asyncHandler } from "../../../middleware/asyncHandler.js";
+import { sendSuccess } from "../../../shared/responses/index.js";
+import { authService } from "../services/auth.service.js";
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
   const result = await authService.register(req.body);

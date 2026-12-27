@@ -1,4 +1,4 @@
-import type { CreateProductInput, Product, ProductListQuery, UpdateProductInput } from "../types/product.types";
+import type { CreateProductInput, Product, ProductListQuery, UpdateProductInput } from "../types/product.types.js";
 
 /**
  * Repository = data access layer.
