@@ -6,4 +6,4 @@ export {
   NotFoundError,
   ConflictError,
   ValidationError,
-} from "./AppError";
+} from "./AppError.js";

@@ -1,1 +1,1 @@
-export { authRouter } from "./routes/auth.routes";
+export { authRouter } from "./routes/auth.routes.js";

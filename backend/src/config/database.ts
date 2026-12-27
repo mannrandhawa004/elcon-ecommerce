@@ -1,29 +1,33 @@
-import { env } from "./env";
+import mysql from "mysql2/promise";
+import { env } from "./env.js";
+import chalk from "chalk";
 
 /**
- * Database connection.
- *
- * PRODUCTION NOTES:
- * - Keep connection logic in one place so the server and workers can reuse it.
- * - Export connect/disconnect so tests and graceful shutdown can control lifecycle.
- * - Use a single client instance (singleton) to avoid exhausting DB connections.
- *
- * Replace the placeholder below with your ORM/client of choice (Prisma, Drizzle,
- * Sequelize, Knex, Mongoose, etc.).
+ * MySQL connection pool.
+ * Using a pool is production-friendly (reuses connections, handles concurrency).
  */
-
-// Example (Prisma):
-// import { PrismaClient } from "@prisma/client";
-// export const db = new PrismaClient({ log: env.NODE_ENV === "development" ? ["query", "error"] : ["error"] });
-
-export const db = {} as unknown; // TODO: replace with real DB client
+export const db = mysql.createPool({
+  host: env.db.host,
+  port: env.db.port,
+  user: env.db.user,
+  password: env.db.password,
+  database: env.db.name,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  // Local dev: MySQL 8 default auth (caching_sha2_password) may require this
+  // when connecting without TLS. For production, prefer TLS instead.
+  allowPublicKeyRetrieval: true,
+});
 
 export async function connectDatabase(): Promise<void> {
-  // await db.$connect();
-  console.log(`[db] connected (${env.NODE_ENV})`);
+  const connection = await db.getConnection();
+  await connection.ping();
+  connection.release();
+  console.log(chalk.blueBright(`[db] MySQL connected (${env.db.host}:${env.db.port}/${env.db.name})`));
 }
 
 export async function disconnectDatabase(): Promise<void> {
-  // await db.$disconnect();
-  console.log("[db] disconnected");
+  await db.end();
+  console.log(chalk.blueBright("[db] MySQL disconnected"));
 }

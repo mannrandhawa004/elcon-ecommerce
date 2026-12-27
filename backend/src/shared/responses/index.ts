@@ -1,2 +1,2 @@
-export { sendSuccess } from "./apiResponse";
-export type { ApiSuccess } from "./apiResponse";
+export { sendSuccess } from "./apiResponse.js";
+export type { ApiSuccess } from "./apiResponse.js";

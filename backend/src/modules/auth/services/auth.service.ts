@@ -1,4 +1,4 @@
-import type { AuthTokens, LoginInput, RegisterInput } from "../types/auth.types";
+import type { AuthTokens, LoginInput, RegisterInput } from "../types/auth.types.js";
 
 /**
  * Auth service owns authentication business rules.

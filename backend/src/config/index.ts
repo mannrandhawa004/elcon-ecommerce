@@ -1,5 +1,3 @@
-export { env } from "./env";
-// Re-export other config modules from here so the rest of the app imports
-// from "@/config" (or "../../config") instead of reaching into individual files.
-export { connectDatabase, disconnectDatabase } from "./database";
-export { redis } from "./redis";
+export { env } from "./env.js";
+export { db, connectDatabase, disconnectDatabase } from "./database.js";
+export { redis, connectRedis, disconnectRedis } from "./redis.js";

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { asyncHandler } from "../../middleware/asyncHandler";
-import { sendSuccess } from "../../shared/responses";
-import { productService } from "../services/product.service";
+import { asyncHandler } from "../../../middleware/asyncHandler.js";
+import { sendSuccess } from "../../../shared/responses/index.js";
+import { productService } from "../services/product.service.js";
 
 /**
  * Controller = HTTP layer.

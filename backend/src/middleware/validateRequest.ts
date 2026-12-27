@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodSchema } from "zod";
-import { ValidationError } from "../shared/errors";
+import { ValidationError } from "../shared/errors/index.js";
 
 /**
  * Validate req.body / req.query / req.params against a Zod schema.

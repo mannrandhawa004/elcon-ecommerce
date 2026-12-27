@@ -2,37 +2,30 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import { corsOptions } from "./config/cors";
-import { env } from "./config/env";
-import { apiRouter } from "./routes";
-import { errorHandler } from "./middleware/errorHandler";
-import { notFoundHandler } from "./middleware/notFound";
+import { env } from "./config/index.js";
+import { apiRouter } from "./routes/index.js";
+import { notFoundHandler } from "./middleware/notFound.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
-/**
- * Express app composition.
- *
- * WHY keep this separate from server.ts:
- * - app.ts builds the app (middleware + routes) -> easy to test with supertest.
- * - server.ts handles listening, DB connections, graceful shutdown.
- */
 export function createApp() {
   const app = express();
 
-  // Security & parsing
   app.use(helmet());
-  app.use(cors(corsOptions));
-  app.use(express.json({ limit: "1mb" }));
-  app.use(express.urlencoded({ extended: true }));
+  app.use(
+    cors({
+      origin: env.corsOrigin.split(",").map((s) => s.trim()),
+      credentials: true,
+    }),
+  );
+  app.use(express.json());
+  app.use(morgan(env.nodeEnv === "production" ? "combined" : "dev"));
 
-  // Request logging (use a structured logger in prod; morgan is fine for dev)
-  if (env.NODE_ENV !== "test") {
-    app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
-  }
+  app.get("/", (_req, res) => {
+    res.json({ success: true, message: "CommerceOS API" });
+  });
 
-  // API routes (versioned)
   app.use("/api/v1", apiRouter);
 
-  // 404 + global error handler (order matters)
   app.use(notFoundHandler);
   app.use(errorHandler);
 

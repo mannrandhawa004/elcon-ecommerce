@@ -1,14 +1,14 @@
 import { Router } from "express";
-import { authenticate } from "../../middleware/authenticate";
-import { authorize } from "../../middleware/authorize";
-import { validateBody, validateParams, validateQuery } from "../../middleware/validateRequest";
-import * as controller from "../controllers/product.controller";
+import { authenticate } from "../../../middleware/authenticate.js";
+import { authorize } from "../../../middleware/authorize.js";
+import { validateBody, validateParams, validateQuery } from "../../../middleware/validateRequest.js";
+import * as controller from "../controllers/product.controller.js";
 import {
   createProductSchema,
   listProductsQuerySchema,
   productIdParamsSchema,
   updateProductSchema,
-} from "../schemas/product.schema";
+} from "../schemas/product.schema.js";
 
 /**
  * Product routes.
