@@ -11,7 +11,8 @@ export function authorize(...allowedRoles: string[]) {
     const user = req.user;
     if (!user) return next(new UnauthorizedError());
 
-    if (!allowedRoles.includes(user.role)) {
+    // User passes if ANY of their roles matches one of the allowed roles.
+    if (!user.roles.some((role) => allowedRoles.includes(role))) {
       return next(new ForbiddenError("You do not have permission to perform this action"));
     }
 
