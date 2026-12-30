@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { asyncHandler } from "../../../middleware/asyncHandler.js";
 import { sendSuccess } from "../../../shared/responses/index.js";
+import { BadRequestError } from "../../../shared/errors/index.js";
 import { productService } from "../services/product.service.js";
 
 /**
@@ -23,10 +24,9 @@ export const getProduct = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const createProduct = asyncHandler(async (req: Request, res: Response) => {
-  // orgId comes from authenticated user context, not from client body.
-  const orgId = req.user!.orgId!;
-  const product = await productService.createProduct({ ...req.body, orgId });
-  sendSuccess(res, { data: product, message: "Product created", statusCode: 201 });
+  // Legacy multi-store scaffold: orgId no longer exists on users/req.user.
+  // Products module will be wired to seller_id in its own migration phase.
+  throw new BadRequestError("Products module is pending migration to marketplace sellerId");
 });
 
 export const updateProduct = asyncHandler(async (req: Request, res: Response) => {
